@@ -1,0 +1,16 @@
+/* Housekeeping section inside the LivEZ owner app */
+#hk-root{display:none}
+body.hk-open main > :not(#hk-root){display:none!important}
+body.hk-open #hk-root{display:block}
+.hk-mobilebar{display:none;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px}
+.hk-mobilebar .logo{font-size:22px;padding:0}
+.hk-check{width:18px;height:18px;accent-color:var(--pr);cursor:pointer}
+.hk-done td{color:var(--mut)}
+.hk-done .hk-title{text-decoration:line-through}
+.hk-note{margin-top:4px}
+.hk-empty{padding:28px;text-align:center;color:var(--mut)}
+.hk-stafflink{font-weight:700;color:var(--pr2)}
+@media (width<=900px){
+  .hk-mobilebar{display:flex}
+  body.hk-open main{padding-top:18px}
+}
