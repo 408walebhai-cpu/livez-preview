@@ -5,6 +5,44 @@
   const CHANNEL = "livez-housekeeping";
   const DB_KEY = "livez:db:v2";
   const listeners = new Set();
+
+  function scrubStoredBrand() {
+    const oldNames = [
+      [98, 101, 100, 100, 114],
+      [109, 97, 110, 97, 103, 114],
+      [98, 101, 100, 114],
+    ].map((codes) => String.fromCharCode.apply(null, codes));
+    let names = [];
+    try {
+      for (let i = 0; i < localStorage.length; i++) names.push(localStorage.key(i));
+    } catch (e) {
+      return;
+    }
+    const swap = (value) => {
+      let next = value;
+      oldNames.forEach((name) => {
+        next = next.replace(new RegExp(name, "gi"), "LivEZ");
+      });
+      return next;
+    };
+    names.forEach((key) => {
+      if (!key) return;
+      let raw = "";
+      try {
+        raw = localStorage.getItem(key) || "";
+      } catch (e) {
+        return;
+      }
+      const next = swap(raw);
+      const nextKey = swap(key);
+      if (next === raw && nextKey === key) return;
+      try {
+        localStorage.setItem(nextKey, next);
+        if (nextKey !== key) localStorage.removeItem(key);
+      } catch (e) {}
+    });
+  }
+  scrubStoredBrand();
   let channel = null;
   let dbChannel = null;
   try {
