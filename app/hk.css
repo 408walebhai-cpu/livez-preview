@@ -1,0 +1,32 @@
+/* Housekeeping and stay desk inside the LivEZ owner app */
+#hk-root{display:none}
+body.hk-open main > :not(#hk-root){display:none!important}
+body.hk-open #hk-root{display:block}
+.hk-mobilebar{display:none;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px}
+.hk-mobilebar .logo{font-size:22px;padding:0}
+.hk-check{width:18px;height:18px;accent-color:var(--pr);cursor:pointer}
+.hk-done td{color:var(--mut)}
+.hk-done .hk-title{text-decoration:line-through}
+.hk-note{margin-top:4px}
+.hk-empty{padding:28px;text-align:center;color:var(--mut)}
+.hk-stafflink{font-weight:700;color:var(--pr2)}
+.mut{color:var(--mut)}
+.hk-lib{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.hk-lib .card{margin:0}
+.hk-meter{background:#efedf4;border-radius:99px;height:8px;overflow:hidden;min-width:80px}
+.hk-meter div{background:var(--pr);height:100%}
+.hk-proof{display:block;max-width:220px;border-radius:10px;border:1px solid var(--line);margin-top:6px}
+.hk-pick{text-align:left;cursor:pointer;font:inherit;width:100%}
+.hk-pick.on{border-color:var(--pr)}
+.hk-itemrow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #f0edf5}
+.hk-sum{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.hk-sum div{background:var(--bg);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:4px}
+#hk-modal label{display:flex;flex-direction:column;gap:6px;margin:10px 0;font-size:13px;font-weight:600;color:var(--mut)}
+#hk-modal input,#hk-modal select,#hk-modal textarea{font-weight:400;color:var(--ink)}
+#hk-root .tabs{margin-right:8px}
+@media (width<=900px){
+  .hk-mobilebar{display:flex}
+  body.hk-open main{padding-top:18px}
+  .hk-lib{grid-template-columns:1fr}
+  .hk-sum{grid-template-columns:1fr}
+}
